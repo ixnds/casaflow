@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "apple-touch-icon.svg"],
       manifest: {
-        name: "CasaFlow — Control Financiero del Departamento",
-        short_name: "CasaFlow",
+        name: "DepFlow — Control Financiero del Departamento",
+        short_name: "DepFlow",
         description:
           "Control financiero personal y gestión de gastos compartidos del departamento con detección inteligente de bills.",
         theme_color: "#0a0a0a",

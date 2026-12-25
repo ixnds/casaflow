@@ -1,17 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#171717"/>
-      <stop offset="100%" stop-color="#0a0a0a"/>
+    <linearGradient id="dfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171916"/>
+      <stop offset="100%" stop-color="#090a09"/>
     </linearGradient>
-    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#acc98f"/>
-      <stop offset="100%" stop-color="#7fa35f"/>
+    <linearGradient id="dfFlow" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#7fa35f"/>
+      <stop offset="55%" stop-color="#acc98f"/>
+      <stop offset="100%" stop-color="#d7eac4"/>
+    </linearGradient>
+    <linearGradient id="dfRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#acc98f" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#acc98f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="146" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="26"/>
-  <circle cx="256" cy="256" r="146" fill="none" stroke="url(#ring)" stroke-width="26" stroke-linecap="round" stroke-dasharray="610 920" transform="rotate(-90 256 256)"/>
-  <path d="M188 264 L256 206 L324 264 V320 C324 328 318 334 310 334 H202 C194 334 188 328 188 320 Z" fill="none" stroke="#f4f4f5" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M236 334 V284 H276 V334" fill="none" stroke="#acc98f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Rounded off-black squircle badge -->
+  <rect width="512" height="512" rx="116" fill="url(#dfBg)"/>
+  <rect x="10" y="10" width="492" height="492" rx="106" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+
+  <!-- Subtle outer financial cycle arc -->
+  <circle cx="256" cy="256" r="184" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+  <path
+    d="M 256 72 A 184 184 0 1 1 102 356"
+    stroke="url(#dfRing)"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+
+  <!-- Stylized "D" architectural apartment monolith + inner flowing wave -->
+  <!-- Solid geometric architectural tower forming left spine of D -->
+  <path
+    d="M 164 156 H 254 C 324 156 368 198 368 256 C 368 314 324 356 254 356 H 164 C 155 356 148 349 148 340 V 172 C 148 163 155 156 164 156 Z"
+    stroke="#f4f4f5"
+    stroke-width="24"
+    stroke-linejoin="round"
+  />
+
+  <!-- Subtle apartment floor window ticks inside left spine -->
+  <rect x="182" y="198" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.88"/>
+  <rect x="182" y="245" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.55"/>
+  <rect x="182" y="292" width="22" height="22" rx="5" fill="#acc98f"/>
+
+  <!-- Ascending cash-flow ribbon carving through the apartment D -->
+  <path
+    d="M 222 296 C 248 296 256 260 282 246 C 304 234 322 224 336 206"
+    stroke="url(#dfFlow)"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+  <!-- Terminal flow node dot -->
+  <circle cx="338" cy="204" r="13" fill="#d7eac4"/>
 </svg>

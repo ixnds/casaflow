@@ -4,11 +4,13 @@ import {
   Building2,
   Calendar,
   CheckCircle2,
+  Copy,
   Edit3,
   ExternalLink,
   Plus,
   RotateCcw,
   Trash2,
+  Users,
 } from "lucide-react";
 import SlideOverDrawer from "../ui/SlideOverDrawer";
 import AnimatedCounter from "../ui/AnimatedCounter";
@@ -43,6 +45,54 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
   const [dateModalBill, setDateModalBill] = useState(null);
   const [quickDueDay, setQuickDueDay] = useState("1");
   const [savingDate, setSavingDate] = useState(false);
+  const [roommateOpen, setRoommateOpen] = useState(false);
+  const [copiedSplit, setCopiedSplit] = useState(false);
+
+  const sharedBills = useMemo(
+    () =>
+      bills
+        .filter((b) => b.is_active && toNumber(b.my_share_percent) < 100)
+        .map((b) => {
+          const total = toNumber(b.total_bill_amount);
+          const myShare = toNumber(b.my_share_amount);
+          const roommateShare = Math.max(0, total - myShare);
+          const roommatePct = Math.max(0, 100 - toNumber(b.my_share_percent));
+          return {
+            ...b,
+            roommateShare,
+            roommatePct,
+          };
+        }),
+    [bills]
+  );
+
+  const roommateTotals = useMemo(() => {
+    const total = sharedBills.reduce((a, b) => a + toNumber(b.total_bill_amount), 0);
+    const mine = sharedBills.reduce((a, b) => a + toNumber(b.my_share_amount), 0);
+    const theirs = sharedBills.reduce((a, b) => a + b.roommateShare, 0);
+    return { total, mine, theirs };
+  }, [sharedBills]);
+
+  const handleCopyRoommateSummary = async () => {
+    const lines = [
+      "🏠 Resumen DepFlow — Gastos Compartidos del Depa",
+      "--------------------------------------------",
+      ...sharedBills.map(
+        (b) =>
+          `• ${b.name} (${b.roommatePct.toFixed(0)}%): ${formatMoney(b.roommateShare)} (de ${formatMoney(b.total_bill_amount)})`
+      ),
+      "--------------------------------------------",
+      `💸 Total a transferir: ${formatMoney(roommateTotals.theirs)}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedSplit(true);
+      pushToast("Resumen copiado para enviar por WhatsApp.", "success");
+      setTimeout(() => setCopiedSplit(false), 2000);
+    } catch {
+      pushToast("No se pudo copiar automáticamente.", "warning");
+    }
+  };
 
   const stats = useMemo(() => {
     const active = bills.filter((b) => b.is_active);
@@ -193,10 +243,22 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
             </p>
           </div>
         </div>
-        <button type="button" onClick={openCreate} className="btn-primary shrink-0">
-          <Plus className="h-4 w-4" />
-          Nuevo gasto fijo
-        </button>
+        <div className="flex flex-wrap gap-2.5">
+          {sharedBills.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setRoommateOpen(true)}
+              className="btn-ghost shrink-0"
+            >
+              <Users className="h-4 w-4 text-[#acc98f]" />
+              Dividir con Roommate
+            </button>
+          )}
+          <button type="button" onClick={openCreate} className="btn-primary shrink-0">
+            <Plus className="h-4 w-4" />
+            Nuevo gasto fijo
+          </button>
+        </div>
       </div>
 
       {/* Bills List */}
@@ -562,6 +624,57 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
             </button>
           </div>
         </form>
+      </SlideOverDrawer>
+
+      {/* Roommate Split Summary Drawer */}
+      <SlideOverDrawer
+        open={roommateOpen}
+        onClose={() => setRoommateOpen(false)}
+        title="Dividir con Roommate"
+        subtitle="Resumen exacto de gastos compartidos listo para copiar y enviar por WhatsApp."
+      >
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#acc98f]/25 bg-[#acc98f]/[0.07] p-4">
+            <p className="text-xs text-zinc-300">Total que te debe transferir</p>
+            <p className="mt-1 text-3xl font-bold text-[#acc98f] tabular-nums">
+              {formatMoney(roommateTotals.theirs)}
+            </p>
+            <p className="mt-1 text-[11px] text-zinc-400 tabular-nums">
+              Tu parte: {formatMoney(roommateTotals.mine)} · Total facturas:{" "}
+              {formatMoney(roommateTotals.total)}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            {sharedBills.map((b) => (
+              <div
+                key={b.id}
+                className="flex items-center justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-sm"
+              >
+                <div>
+                  <p className="font-medium text-zinc-100">{b.name}</p>
+                  <p className="text-xs text-zinc-500 tabular-nums">
+                    {b.roommatePct.toFixed(0)}% de {formatMoney(b.total_bill_amount)}
+                  </p>
+                </div>
+                <span className="font-semibold text-zinc-100 tabular-nums">
+                  {formatMoney(b.roommateShare)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopyRoommateSummary}
+            className="btn-primary w-full"
+          >
+            <Copy className="h-4 w-4" />
+            {copiedSplit
+              ? "¡Copiado al portapapeles!"
+              : "Copiar resumen para WhatsApp"}
+          </button>
+        </div>
       </SlideOverDrawer>
     </div>
   );

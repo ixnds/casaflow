@@ -435,3 +435,117 @@ def build_dashboard_summary(
             "items": active_alerts,
         },
     }
+
+
+SHORT_MONTHS_ES = [
+    "", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+    "Jul", "Ago", "Sep", "Oct", "Nov", "Dic",
+]
+
+
+def _shift_year_month(year: int, month: int, delta: int) -> tuple[int, int]:
+    total = (year * 12 + (month - 1)) + delta
+    return total // 12, (total % 12) + 1
+
+
+def build_monthly_history(
+    *,
+    user,
+    months: int = 6,
+    reference_date: date | None = None,
+) -> dict:
+    """
+    Build a 6- or 12-month financial trend series using exact Decimal math:
+    - income_net: current active net monthly income baseline
+    - fixed_total: recorded FixedBillPayment sum for that month (or active fixed bills
+      total for the current month when payments haven't been logged yet)
+    - variable_total: actual VariableExpense sum for that calendar month
+    - net_savings: income_net - (fixed_total + variable_total)
+    """
+    from finance.models import FixedBillPayment
+
+    today = reference_date or timezone.localdate()
+    clamped_months = 12 if months >= 12 else 6
+
+    income_net = IncomeSource.total_monthly_net_for_user(user)
+    active_fixed_total = FixedBill.total_my_share_for_user(user)
+
+    start_year, start_month = _shift_year_month(
+        today.year, today.month, -(clamped_months - 1)
+    )
+    start_date = date(start_year, start_month, 1)
+
+    # Aggregate recorded fixed bill payments by billing_month (single query)
+    payment_rows = (
+        FixedBillPayment.objects.filter(
+            user=user,
+            billing_month__gte=start_date,
+        )
+        .values("billing_month")
+        .annotate(total=Sum("amount_paid"))
+    )
+    payments_by_ym = {
+        (row["billing_month"].year, row["billing_month"].month): quantize_decimal(
+            row["total"] or ZERO
+        )
+        for row in payment_rows
+    }
+
+    # Aggregate variable expenses by (year, month) in Python (DB-agnostic for SQLite & Postgres)
+    expense_rows = VariableExpense.objects.filter(
+        user=user,
+        date__gte=start_date,
+    ).values_list("date", "amount")
+    variable_by_ym: dict[tuple[int, int], Decimal] = {}
+    for exp_date, exp_amount in expense_rows:
+        key = (exp_date.year, exp_date.month)
+        variable_by_ym[key] = variable_by_ym.get(key, ZERO) + Decimal(exp_amount)
+
+    series: list[dict] = []
+    total_saved_accum = ZERO
+    total_outflows_accum = ZERO
+
+    for offset in range(-(clamped_months - 1), 1):
+        y, m = _shift_year_month(today.year, today.month, offset)
+        ym = (y, m)
+        is_current = ym == (today.year, today.month)
+
+        recorded_fixed = payments_by_ym.get(ym, ZERO)
+        fixed_total = (
+            max(recorded_fixed, active_fixed_total)
+            if is_current
+            else recorded_fixed
+        )
+        variable_total = quantize_decimal(variable_by_ym.get(ym, ZERO))
+        total_outflows = quantize_decimal(fixed_total + variable_total)
+        net_savings = quantize_decimal(income_net - total_outflows)
+
+        total_saved_accum += net_savings
+        total_outflows_accum += total_outflows
+
+        series.append(
+            {
+                "month": f"{y:04d}-{m:02d}",
+                "label": f"{SHORT_MONTHS_ES[m]} {str(y)[-2:]}",
+                "income_net": str(income_net),
+                "fixed_total": str(quantize_decimal(fixed_total)),
+                "variable_total": str(variable_total),
+                "total_outflows": str(total_outflows),
+                "net_savings": str(net_savings),
+                "is_over_budget": net_savings < ZERO,
+                "is_current": is_current,
+            }
+        )
+
+    avg_outflows = quantize_decimal(total_outflows_accum / Decimal(clamped_months))
+    avg_savings = quantize_decimal(total_saved_accum / Decimal(clamped_months))
+
+    return {
+        "months": clamped_months,
+        "series": series,
+        "averages": {
+            "monthly_income_net": str(income_net),
+            "avg_outflows": str(avg_outflows),
+            "avg_savings": str(avg_savings),
+        },
+    }

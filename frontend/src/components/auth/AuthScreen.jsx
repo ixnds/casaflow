@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Home, Lock, Mail, ShieldCheck, Sparkles, User } from "lucide-react";
+import { ArrowRight, Lock, Mail, ShieldCheck, Sparkles, User } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import DepFlowLogo from "../ui/DepFlowLogo";
 
 export default function AuthScreen() {
   const { login, register } = useAuth();
@@ -30,7 +31,7 @@ export default function AuthScreen() {
     try {
       if (mode === "login") {
         await login(form.username.trim(), form.password);
-        pushToast("Bienvenido de vuelta a CasaFlow.", "success");
+        pushToast("Bienvenido de vuelta a DepFlow.", "success");
       } else {
         await register({
           username: form.username.trim(),
@@ -38,7 +39,7 @@ export default function AuthScreen() {
           first_name: form.first_name.trim(),
           password: form.password,
         });
-        pushToast("Cuenta creada. ¡Bienvenido a CasaFlow!", "success");
+        pushToast("Cuenta creada. ¡Bienvenido a DepFlow!", "success");
       }
     } catch (err) {
       setError(err.message || "Revisa tus credenciales e intenta nuevamente.");
@@ -57,14 +58,14 @@ export default function AuthScreen() {
       >
         {/* Brand Header */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#acc98f]/25 bg-[#141414]/90 shadow-sageGlow">
-            <Home className="h-6 w-6 text-[#acc98f]" />
+          <div className="mx-auto mb-4 flex justify-center">
+            <DepFlowLogo size={58} />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
-            CasaFlow
+            Dep<span className="text-[#acc98f]">Flow</span>
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
-            Control financiero minimalista para ti y tu departamento.
+            Inteligencia financiera minimalista para tu departamento.
           </p>
         </div>
 

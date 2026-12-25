@@ -21,7 +21,7 @@ def serve_spa(request):
         return response
     return JsonResponse(
         {
-            "service": "casaflow-backend",
+            "service": "depflow-backend",
             "status": "ok",
             "detail": "Frontend build (frontend/dist/index.html) aún no generado.",
         }

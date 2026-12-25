@@ -3,11 +3,14 @@
  * clean Spanish error extraction.
  */
 
-const TOKEN_STORAGE_KEY = "casaflow_tokens";
+const TOKEN_STORAGE_KEY = "depflow_tokens";
+const LEGACY_TOKEN_KEY = "casaflow_tokens";
 
 export function getStoredTokens() {
   try {
-    const raw = localStorage.getItem(TOKEN_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(TOKEN_STORAGE_KEY) ||
+      localStorage.getItem(LEGACY_TOKEN_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -17,13 +20,16 @@ export function getStoredTokens() {
 export function setStoredTokens(tokens) {
   if (!tokens) {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
     return;
   }
   localStorage.setItem(TOKEN_STORAGE_KEY, JSON.stringify(tokens));
+  localStorage.removeItem(LEGACY_TOKEN_KEY);
 }
 
 export function clearStoredTokens() {
   localStorage.removeItem(TOKEN_STORAGE_KEY);
+  localStorage.removeItem(LEGACY_TOKEN_KEY);
 }
 
 function extractErrorMessage(payload, fallback = "Ocurrió un error inesperado.") {
@@ -140,9 +146,11 @@ export const api = {
     }),
   me: () => apiRequest("/api/auth/me/"),
 
-  // Dashboard summary
+  // Dashboard summary & history
   getDashboardSummary: (month) =>
     apiRequest(`/api/dashboard/summary/${month ? `?month=${month}` : ""}`),
+  getDashboardHistory: (months = 6) =>
+    apiRequest(`/api/dashboard/history/?months=${months}`),
 
   // Incomes
   listIncomes: () => apiRequest("/api/incomes/"),

@@ -177,7 +177,7 @@ class CalendarServiceTests(TestCase):
             "casaflow-cal@group.calendar.google.com",
         )
         body = insert_kwargs["body"]
-        self.assertIn("CasaFlow: Pagar Luz y Agua ($80.00)", body["summary"])
+        self.assertIn("DepFlow: Pagar Luz y Agua ($80.00)", body["summary"])
         self.assertEqual(body["start"]["date"], "2026-12-22")
         self.assertEqual(body["end"]["date"], "2026-12-23")
         overrides = body["reminders"]["overrides"]
@@ -192,21 +192,21 @@ class CalendarServiceTests(TestCase):
         # Mark calendar event as paid -> prepends [PAGADO]
         mock_client.events().get().execute.return_value = {
             "id": "gcal-evt-999",
-            "summary": "CasaFlow: Pagar Luz y Agua ($80.00)",
+            "summary": "DepFlow: Pagar Luz y Agua ($80.00)",
         }
         updated = mark_calendar_event_paid(self.alert)
         self.assertTrue(updated)
         patch_kwargs = mock_client.events().patch.call_args.kwargs
         self.assertEqual(
             patch_kwargs["body"]["summary"],
-            "[PAGADO] CasaFlow: Pagar Luz y Agua ($80.00)",
+            "[PAGADO] DepFlow: Pagar Luz y Agua ($80.00)",
         )
 
         # Calling again when already prefixed does not double-prefix
         mock_client.events().patch.reset_mock()
         mock_client.events().get().execute.return_value = {
             "id": "gcal-evt-999",
-            "summary": "[PAGADO] CasaFlow: Pagar Luz y Agua ($80.00)",
+            "summary": "[PAGADO] DepFlow: Pagar Luz y Agua ($80.00)",
         }
         self.assertTrue(mark_calendar_event_paid(self.alert))
         mock_client.events().patch.assert_not_called()

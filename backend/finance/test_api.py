@@ -547,3 +547,47 @@ class DashboardSummaryAPITests(BaseAuthenticatedAPITestCase):
         self.assertEqual(
             jan.data["fixed_bills_summary"]["items"][0]["urgency_level"], "upcoming"
         )
+
+    def test_dashboard_history_endpoint_6_and_12_months(self):
+        IncomeSource.objects.create(
+            user=self.user,
+            name="Sueldo Neto",
+            income_type=IncomeSource.IncomeType.MONTHLY_FIXED,
+            base_amount=Decimal("3500.00"),
+        )
+        FixedBill.objects.create(
+            user=self.user,
+            name="Arriendo",
+            total_bill_amount=Decimal("1000.00"),
+            my_share_percent=Decimal("100.00"),
+            due_day=1,
+        )
+        cat = VariableCategory.objects.create(
+            user=self.user,
+            name="Supermercado",
+            tag=VariableCategory.Tag.ESSENTIAL,
+            monthly_limit=Decimal("400.00"),
+        )
+        VariableExpense.objects.create(
+            user=self.user,
+            category=cat,
+            description="Compra actual",
+            amount=Decimal("250.00"),
+            date=date.today(),
+        )
+
+        res6 = self.client.get("/api/dashboard/history/?months=6")
+        self.assertEqual(res6.status_code, status.HTTP_200_OK)
+        self.assertEqual(res6.data["months"], 6)
+        self.assertEqual(len(res6.data["series"]), 6)
+        current_point = res6.data["series"][-1]
+        self.assertTrue(current_point["is_current"])
+        self.assertEqual(current_point["income_net"], "3500.00")
+        self.assertEqual(current_point["fixed_total"], "1000.00")
+        self.assertEqual(current_point["variable_total"], "250.00")
+        self.assertEqual(current_point["net_savings"], "2250.00")
+
+        res12 = self.client.get("/api/dashboard/history/?months=12")
+        self.assertEqual(res12.status_code, status.HTTP_200_OK)
+        self.assertEqual(res12.data["months"], 12)
+        self.assertEqual(len(res12.data["series"]), 12)

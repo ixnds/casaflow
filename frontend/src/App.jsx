@@ -7,7 +7,6 @@ import {
   ChevronRight,
   CreditCard,
   HelpCircle,
-  Home,
   LayoutDashboard,
   LogOut,
   MailCheck,
@@ -26,6 +25,7 @@ import BillAlertsView from "./components/alerts/BillAlertsView";
 import EmailRulesView from "./components/rules/EmailRulesView";
 import IntegrationsView from "./components/integrations/IntegrationsView";
 import WorkflowGuideDrawer from "./components/ui/WorkflowGuideDrawer";
+import DepFlowLogo from "./components/ui/DepFlowLogo";
 import { api } from "./lib/api";
 import {
   formatMonthLabel,
@@ -103,6 +103,8 @@ function CasaFlowShell() {
   const [guideOpen, setGuideOpen] = useState(false);
 
   const [summary, setSummary] = useState(null);
+  const [history, setHistory] = useState(null);
+  const [historyMonths, setHistoryMonths] = useState(6);
   const [incomes, setIncomes] = useState([]);
   const [fixedBills, setFixedBills] = useState([]);
   const [variableCategories, setVariableCategories] = useState([]);
@@ -112,12 +114,13 @@ function CasaFlowShell() {
   const [integrationsStatus, setIntegrationsStatus] = useState(null);
 
   const refreshAll = useCallback(
-    async (targetMonth = monthKey) => {
+    async (targetMonth = monthKey, targetHistoryMonths = historyMonths) => {
       if (!user) return;
       setLoadingData(true);
       try {
-        const [sum, inc, bills, cats, exps, rules, alerts, intStatus] = await Promise.all([
+        const [sum, hist, inc, bills, cats, exps, rules, alerts, intStatus] = await Promise.all([
           api.getDashboardSummary(targetMonth),
+          api.getDashboardHistory(targetHistoryMonths).catch(() => null),
           api.listIncomes(),
           api.listFixedBills(),
           api.listVariableCategories(targetMonth),
@@ -127,6 +130,7 @@ function CasaFlowShell() {
           api.getIntegrationsStatus().catch(() => null),
         ]);
         setSummary(sum);
+        if (hist) setHistory(hist);
         setIncomes(inc);
         setFixedBills(bills);
         setVariableCategories(cats);
@@ -140,7 +144,20 @@ function CasaFlowShell() {
         setLoadingData(false);
       }
     },
-    [user, monthKey, pushToast]
+    [user, monthKey, historyMonths, pushToast]
+  );
+
+  const handleChangeHistoryMonths = useCallback(
+    async (m) => {
+      setHistoryMonths(m);
+      try {
+        const hist = await api.getDashboardHistory(m);
+        setHistory(hist);
+      } catch {
+        // Non-blocking
+      }
+    },
+    []
   );
 
   useEffect(() => {
@@ -190,7 +207,7 @@ function CasaFlowShell() {
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-[#acc98f]" />
           <span className="text-xs tracking-wider text-zinc-500">
-            Cargando CasaFlow...
+            Cargando DepFlow...
           </span>
         </div>
       </div>
@@ -268,16 +285,8 @@ function CasaFlowShell() {
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-white/[0.07] bg-[#0e0e0e]/80 p-5 backdrop-blur-xl md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto">
         <div>
           {/* Brand */}
-          <div className="mb-5 flex items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#acc98f]/25 bg-[#141414] shadow-sageGlow">
-              <Home className="h-5 w-5 text-[#acc98f]" />
-            </div>
-            <div>
-              <h1 className="text-base font-semibold tracking-tight text-zinc-50">
-                CasaFlow
-              </h1>
-              <p className="text-[11px] text-zinc-500">Control del Depa</p>
-            </div>
+          <div className="mb-5 px-1">
+            <DepFlowLogo size={40} showWordmark subtitle="Control Financiero" />
           </div>
 
           {/* Grouped Nav Links */}
@@ -324,8 +333,8 @@ function CasaFlowShell() {
         <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#0a0a0a]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#acc98f]/25 bg-[#141414] md:hidden">
-                <Home className="h-4 w-4 text-[#acc98f]" />
+              <div className="md:hidden">
+                <DepFlowLogo size={32} />
               </div>
               <div>
                 <h2 className="text-base font-semibold tracking-tight text-zinc-50 sm:text-lg">
@@ -440,6 +449,9 @@ function CasaFlowShell() {
             {activeTab === "dashboard" && (
               <DashboardView
                 summary={summary}
+                history={history}
+                historyMonths={historyMonths}
+                onChangeHistoryMonths={handleChangeHistoryMonths}
                 loading={loadingData}
                 rulesCount={emailRules.length}
                 integrationsStatus={integrationsStatus}

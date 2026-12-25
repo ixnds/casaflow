@@ -67,7 +67,7 @@ export default function WorkflowGuideDrawer({ open, onClose, onNavigate }) {
     <SlideOverDrawer
       open={open}
       onClose={onClose}
-      title="¿Cómo funciona CasaFlow?"
+      title="¿Cómo funciona DepFlow?"
       subtitle="Sigue este flujo en 6 pasos para dominar tu presupuesto y automatizar los bills del depa."
     >
       <div className="space-y-3">

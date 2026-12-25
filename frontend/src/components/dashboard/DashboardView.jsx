@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import AnimatedCounter from "../ui/AnimatedCounter";
 import InteractiveRingChart from "../ui/InteractiveRingChart";
+import MonthlyHistoryChart from "./MonthlyHistoryChart";
 import {
   BILL_CATEGORY_LABELS,
   VARIABLE_TAG_LABELS,
@@ -31,6 +32,9 @@ import {
 
 export default function DashboardView({
   summary,
+  history,
+  historyMonths = 6,
+  onChangeHistoryMonths,
   loading,
   rulesCount = 0,
   integrationsStatus = null,
@@ -239,7 +243,7 @@ export default function DashboardView({
                 Empieza agregando tu sueldo y los gastos fijos del depa
               </h2>
               <p className="mt-1 text-sm text-zinc-400">
-                CasaFlow calculará tu ingreso neto mensual, tu parte de los gastos
+                DepFlow calculará tu ingreso neto mensual, tu parte de los gastos
                 compartidos (50% / 100%) y tu margen real de ahorro.
               </p>
             </div>
@@ -633,6 +637,14 @@ export default function DashboardView({
             </div>
           )}
       </motion.div>
+
+      {/* 6M / 12M Historical Savings vs Outflows Chart */}
+      <MonthlyHistoryChart
+        history={history}
+        months={historyMonths}
+        onChangeMonths={onChangeHistoryMonths}
+        loading={loading}
+      />
     </div>
   );
 }

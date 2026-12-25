@@ -1,6 +1,6 @@
-# CasaFlow
+# DepFlow
 
-PWA de control financiero personal y gestión de departamento con aritmética exacta en `Decimal`, detección automática de bills desde Gmail IMAP (parser **Gemini IA + fallback Regex**) y recordatorios en **Google Calendar**.
+PWA de control financiero personal y gestión de departamento con aritmética exacta en `Decimal`, evolución histórica 6M/12M, modo compartido para roommates, detección automática de bills desde Gmail IMAP (parser **Gemini IA + fallback Regex**) y recordatorios en **Google Calendar**.
 
 ## Arquitectura (Monorepo Unificada)
 - **`/backend`**: Django 5 + Django REST Framework + SimpleJWT + WhiteNoise + PostgreSQL (`DATABASE_URL` en Railway / SQLite en local).

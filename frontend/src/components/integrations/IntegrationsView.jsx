@@ -476,7 +476,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               </li>
               <li>
                 Ve a <strong>Contraseñas de aplicaciones</strong> (App Passwords) y
-                crea una llamada <code className="text-[#acc98f]">CasaFlow</code>.
+                crea una llamada <code className="text-[#acc98f]">DepFlow</code>.
               </li>
               <li>
                 Copia la clave de 16 letras y pégala en{" "}
@@ -533,6 +533,26 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               <ShieldCheck className="h-3.5 w-3.5 text-[#acc98f]" />
               El archivo .env está en .gitignore: tus claves nunca se suben a GitHub ni
               se exponen en el frontend.
+            </p>
+          </AccordionGuide>
+
+          <AccordionGuide
+            id="cron"
+            openId={openGuide}
+            onToggle={setOpenGuide}
+            title="4. Automatizar escaneo cada 6 horas (Railway Cron)"
+          >
+            <p className="text-xs leading-relaxed text-zinc-300">
+              En tu proyecto de Railway puedes crear un servicio Cron apuntando al
+              mismo repositorio con estas opciones:
+            </p>
+            <pre className="mt-2.5 overflow-x-auto rounded-2xl border border-white/[0.07] bg-black/50 p-3.5 text-[11px] text-[#acc98f]">
+{`Schedule: 0 */6 * * *
+Start Command: python manage.py sync_gmail_bills --days 14 --limit 50`}
+            </pre>
+            <p className="mt-2 text-[11px] text-zinc-500">
+              Gracias a la idempotencia por email_message_id, correrlo cada 6 horas
+              nunca duplica avisos ni eventos en Calendar.
             </p>
           </AccordionGuide>
         </div>

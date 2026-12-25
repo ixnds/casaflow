@@ -98,7 +98,7 @@ class HealthCheckView(APIView):
         return Response(
             {
                 "status": "ok" if db_status == "ok" else "degraded",
-                "service": "casaflow-backend",
+                "service": "depflow-backend",
                 "database": db_status,
             },
             status=http_status,

@@ -45,6 +45,7 @@ from finance.services.bill_actions import confirm_bill_alert, mark_fixed_bill_pa
 from finance.services.bill_ingestion import ingest_bill_email
 from finance.services.dashboard_service import (
     build_dashboard_summary,
+    build_monthly_history,
     parse_month_param,
 )
 
@@ -273,6 +274,27 @@ class DashboardSummaryView(APIView):
             year=year,
             month=month,
         )
+        return Response(payload, status=status.HTTP_200_OK)
+
+
+class DashboardHistoryView(APIView):
+    """
+    Historical monthly trend endpoint: GET /api/dashboard/history/?months=6|12
+    Returns exact Decimal income, fixed/variable outflows, and net savings per month.
+    """
+
+    permission_classes = (permissions.IsAuthenticated,)
+
+    def get(self, request):
+        raw_months = request.query_params.get("months", "6").strip()
+        try:
+            months = int(raw_months)
+        except ValueError:
+            months = 6
+        if months not in (6, 12):
+            months = 12 if months >= 9 else 6
+
+        payload = build_monthly_history(user=request.user, months=months)
         return Response(payload, status=status.HTTP_200_OK)
 
 

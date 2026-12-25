@@ -117,7 +117,7 @@ def _build_event_payload(alert: BillAlert, due_date: date) -> dict[str, Any]:
         description_lines.append(f"Asunto correo: {alert.raw_subject}")
 
     return {
-        "summary": f"CasaFlow: Pagar {bill_label}{amount_suffix}",
+        "summary": f"DepFlow: Pagar {bill_label}{amount_suffix}",
         "description": "\n".join(description_lines),
         "start": {"date": due_date.isoformat()},
         "end": {"date": (due_date + timedelta(days=1)).isoformat()},
@@ -197,7 +197,7 @@ def mark_calendar_event_paid(alert: BillAlert) -> bool:
             .get(calendarId=calendar_id, eventId=alert.calendar_event_id)
             .execute()
         )
-        current_summary = str(event.get("summary") or "CasaFlow Bill").strip()
+        current_summary = str(event.get("summary") or "DepFlow Bill").strip()
         if not current_summary.startswith(PAID_PREFIX):
             new_summary = f"{PAID_PREFIX} {current_summary}"
             client.events().patch(
