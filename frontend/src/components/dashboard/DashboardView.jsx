@@ -142,14 +142,14 @@ export default function DashboardView({
               onClick={() => onNavigate("integrations")}
               className="inline-flex items-center gap-1 rounded-lg bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:bg-white/[0.09] hover:text-zinc-100"
             >
-              <Plug className="h-3 w-3 text-[#acc98f]" />
+              <Plug className="h-3 w-3 text-[#e86a33]" />
               Conexiones
             </button>
             {onOpenGuide && (
               <button
                 type="button"
                 onClick={onOpenGuide}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#acc98f]/12 px-2.5 py-1 text-[11px] font-semibold text-[#acc98f] transition hover:bg-[#acc98f]/20"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#e86a33]/12 px-2.5 py-1 text-[11px] font-semibold text-[#e86a33] transition hover:bg-[#e86a33]/20"
               >
                 <HelpCircle className="h-3 w-3" />
                 Guía completa
@@ -165,14 +165,14 @@ export default function DashboardView({
               onClick={() => onNavigate(st.tab)}
               className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition ${
                 st.done
-                  ? "border-[#acc98f]/25 bg-[#acc98f]/[0.06] hover:border-[#acc98f]/45"
+                  ? "border-[#e86a33]/25 bg-[#e86a33]/[0.06] hover:border-[#e86a33]/45"
                   : "border-white/[0.07] bg-white/[0.02] hover:border-white/[0.16]"
               }`}
             >
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
                   st.done
-                    ? "bg-[#acc98f] text-[#0a0a0a]"
+                    ? "bg-[#e86a33] text-[#0f0d0b]"
                     : "bg-white/[0.08] text-zinc-300"
                 }`}
               >
@@ -196,7 +196,7 @@ export default function DashboardView({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="glass-card flex flex-col gap-3 rounded-2xl border-[#f59e0b]/30 bg-gradient-to-r from-[#f59e0b]/[0.09] via-[#141414]/85 to-[#141414]/85 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+            className="glass-card flex flex-col gap-3 rounded-2xl border-[#f59e0b]/30 bg-gradient-to-r from-[#f59e0b]/[0.09] via-[#161311]/85 to-[#161311]/85 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f59e0b]/15 text-[#f59e0b]">
@@ -231,11 +231,11 @@ export default function DashboardView({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card rounded-3xl border-[#acc98f]/20 p-6"
+          className="glass-card rounded-3xl border-[#e86a33]/20 p-6"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#acc98f]/15 px-3 py-1 text-xs font-medium text-[#acc98f]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e86a33]/15 px-3 py-1 text-xs font-medium text-[#e86a33]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Configura tu departamento en 2 minutos
               </span>
@@ -312,13 +312,13 @@ export default function DashboardView({
               : `${toNumber(totals.savings_rate_percent).toFixed(1)}% de tasa de ahorro`
           }
           icon={isOverBudget ? AlertCircle : PiggyBank}
-          accent={isOverBudget ? "text-[#ef4444]" : "text-[#acc98f]"}
+          accent={isOverBudget ? "text-[#ef4444]" : "text-[#e86a33]"}
           iconBg={
             isOverBudget
               ? "bg-[#ef4444]/15 text-[#ef4444]"
-              : "bg-[#acc98f]/15 text-[#acc98f]"
+              : "bg-[#e86a33]/15 text-[#e86a33]"
           }
-          highlight={!isOverBudget ? "border-[#acc98f]/20" : "border-[#ef4444]/30"}
+          highlight={!isOverBudget ? "border-[#e86a33]/20" : "border-[#ef4444]/30"}
           onClick={() => setSelectedSegment("available")}
         />
       </div>
@@ -383,7 +383,7 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => onNavigate("fixed-bills")}
-                  className="text-xs font-medium text-[#acc98f] transition hover:underline"
+                  className="text-xs font-medium text-[#e86a33] transition hover:underline"
                 >
                   Administrar →
                 </button>
@@ -461,13 +461,13 @@ export default function DashboardView({
                               type="button"
                               disabled={payingBillId === bill.id}
                               onClick={() => handlePayBill(bill.id)}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#acc98f]/15 px-3 py-1.5 text-xs font-semibold text-[#acc98f] transition hover:bg-[#acc98f]/25 active:scale-95 disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#e86a33]/15 px-3 py-1.5 text-xs font-semibold text-[#e86a33] transition hover:bg-[#e86a33]/25 active:scale-95 disabled:opacity-50"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               {payingBillId === bill.id ? "..." : "Pagar"}
                             </button>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#acc98f]">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#e86a33]">
                               <CheckCircle2 className="h-4 w-4" />
                             </span>
                           )}
@@ -499,7 +499,7 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => onNavigate("variables")}
-                  className="text-xs font-medium text-[#acc98f] transition hover:underline"
+                  className="text-xs font-medium text-[#e86a33] transition hover:underline"
                 >
                   Registrar gasto →
                 </button>
@@ -601,10 +601,10 @@ export default function DashboardView({
 
           {/* Available / Savings Focus Card */}
           {selectedSegment === "available" && (
-            <div className="glass-card rounded-3xl border-[#acc98f]/20 p-6 lg:col-span-2">
+            <div className="glass-card rounded-3xl border-[#e86a33]/20 p-6 lg:col-span-2">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#acc98f]/15 px-3 py-1 text-xs font-medium text-[#acc98f]">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e86a33]/15 px-3 py-1 text-xs font-medium text-[#e86a33]">
                     <TrendingUp className="h-3.5 w-3.5" />
                     Salud Financiera del Mes
                   </div>
@@ -622,7 +622,7 @@ export default function DashboardView({
                 <div className="grid grid-cols-2 gap-3 sm:min-w-[260px]">
                   <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
                     <p className="text-xs text-zinc-400">Tasa de ahorro</p>
-                    <p className="mt-1 text-2xl font-bold text-[#acc98f] tabular-nums">
+                    <p className="mt-1 text-2xl font-bold text-[#e86a33] tabular-nums">
                       {toNumber(totals.savings_rate_percent).toFixed(1)}%
                     </p>
                   </div>
@@ -693,7 +693,7 @@ function EmptyMiniState({ text, actionLabel, onAction }) {
       <button
         type="button"
         onClick={onAction}
-        className="mt-3 text-xs font-semibold text-[#acc98f] transition hover:underline"
+        className="mt-3 text-xs font-semibold text-[#e86a33] transition hover:underline"
       >
         + {actionLabel}
       </button>

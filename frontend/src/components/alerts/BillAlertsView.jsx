@@ -27,7 +27,7 @@ const STATUS_BADGES = {
   },
   paid: {
     label: "Pagado",
-    className: "bg-[#acc98f]/15 text-[#acc98f] border-[#acc98f]/30",
+    className: "bg-[#e86a33]/15 text-[#e86a33] border-[#e86a33]/30",
   },
   dismissed: {
     label: "Descartado",
@@ -158,7 +158,7 @@ export default function BillAlertsView({
             onClick={() => setFilter(tab.id)}
             className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
               filter === tab.id
-                ? "border-[#acc98f]/40 bg-[#acc98f]/15 text-[#acc98f]"
+                ? "border-[#e86a33]/40 bg-[#e86a33]/15 text-[#e86a33]"
                 : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:text-zinc-200"
             }`}
           >
@@ -232,7 +232,7 @@ export default function BillAlertsView({
                         <button
                           type="button"
                           onClick={() => openEditAlert(alert)}
-                          className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-[#acc98f]/40 hover:text-[#acc98f]"
+                          className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-[#e86a33]/40 hover:text-[#e86a33]"
                           title="Editar fecha o monto detectado"
                         >
                           <Calendar className="h-3 w-3 text-[#f59e0b]" />
@@ -245,7 +245,7 @@ export default function BillAlertsView({
                             href={alert.detected_payment_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[#acc98f] hover:underline"
+                            className="inline-flex items-center gap-1 text-[#e86a33] hover:underline"
                           >
                             Portal de pago
                             <ExternalLink className="h-3 w-3" />
@@ -281,7 +281,7 @@ export default function BillAlertsView({
                               onClick={() => handleAction(alert.id, "confirm")}
                               className="btn-ghost py-1.5 text-xs"
                             >
-                              <Check className="h-3.5 w-3.5 text-[#acc98f]" />
+                              <Check className="h-3.5 w-3.5 text-[#e86a33]" />
                               Confirmar
                             </button>
                           )}
@@ -289,7 +289,7 @@ export default function BillAlertsView({
                             type="button"
                             disabled={busyId === alert.id}
                             onClick={() => handleAction(alert.id, "pay")}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#acc98f] px-3 py-1.5 text-xs font-semibold text-[#0a0a0a] transition hover:bg-[#bdd7a3] disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#e86a33] px-3 py-1.5 text-xs font-semibold text-[#0f0d0b] transition hover:bg-[#f28450] disabled:opacity-50"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Marcar pagado

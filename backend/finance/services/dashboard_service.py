@@ -139,7 +139,7 @@ def _compute_ring_segments(
             "amount": str(quantize_decimal(total_fixed)),
             "percent": str(fixed_pct),
             "percent_of_income": str(fixed_of_income),
-            "color": "#e2e8f0",
+            "color": "#ece7e0",
         },
         {
             "key": "variable",
@@ -155,7 +155,7 @@ def _compute_ring_segments(
             "amount": str(quantize_decimal(available_for_ring)),
             "percent": str(available_pct),
             "percent_of_income": str(available_pct if not is_deficit else ZERO),
-            "color": "#acc98f",
+            "color": "#e86a33",
         },
     ]
 

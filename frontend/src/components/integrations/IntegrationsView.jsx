@@ -38,13 +38,13 @@ function StatusPill({ configured, activeLabel = "Conectado", inactiveLabel = "Si
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
         configured
-          ? "border-[#acc98f]/30 bg-[#acc98f]/15 text-[#acc98f]"
+          ? "border-[#e86a33]/30 bg-[#e86a33]/15 text-[#e86a33]"
           : "border-[#f59e0b]/30 bg-[#f59e0b]/12 text-[#fbbf24]"
       }`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          configured ? "bg-[#acc98f]" : "bg-[#f59e0b]"
+          configured ? "bg-[#e86a33]" : "bg-[#f59e0b]"
         }`}
       />
       {configured ? activeLabel : inactiveLabel}
@@ -207,14 +207,14 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
                 onClick={clickable ? () => onNavigate(step.tab) : undefined}
                 className={`flex items-center justify-between gap-2 rounded-2xl border p-3.5 text-left transition ${
                   step.done
-                    ? "border-[#acc98f]/25 bg-[#acc98f]/[0.06]"
+                    ? "border-[#e86a33]/25 bg-[#e86a33]/[0.06]"
                     : "border-white/[0.08] bg-white/[0.02]"
-                } ${clickable ? "hover:border-[#acc98f]/45" : ""}`}
+                } ${clickable ? "hover:border-[#e86a33]/45" : ""}`}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     {step.done ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#acc98f]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#e86a33]" />
                     ) : (
                       <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#f59e0b]" />
                     )}
@@ -296,7 +296,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
             <div
               className={`mt-3 rounded-xl border px-3.5 py-2.5 text-xs ${
                 syncResult.ok
-                  ? "border-[#acc98f]/25 bg-[#acc98f]/[0.07] text-[#d6e8c4]"
+                  ? "border-[#e86a33]/25 bg-[#e86a33]/[0.07] text-[#fcd6bc]"
                   : "border-[#f59e0b]/25 bg-[#f59e0b]/[0.07] text-[#fde68a]"
               }`}
             >
@@ -318,7 +318,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
         <motion.div layout className="glass-card rounded-3xl p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#acc98f]/12 text-[#acc98f]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e86a33]/12 text-[#e86a33]">
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
@@ -371,7 +371,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
             <div
               className={`mt-3 rounded-xl border px-3.5 py-2.5 text-xs ${
                 calResult.ok
-                  ? "border-[#acc98f]/25 bg-[#acc98f]/[0.07] text-[#d6e8c4]"
+                  ? "border-[#e86a33]/25 bg-[#e86a33]/[0.07] text-[#fcd6bc]"
                   : "border-[#f59e0b]/25 bg-[#f59e0b]/[0.07] text-[#fde68a]"
               }`}
             >
@@ -385,7 +385,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.06] text-zinc-100">
-                <Sparkles className="h-5 w-5 text-[#acc98f]" />
+                <Sparkles className="h-5 w-5 text-[#e86a33]" />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-zinc-100">
@@ -404,7 +404,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
           </div>
           <p className="mt-4 rounded-xl bg-white/[0.03] px-3.5 py-2.5 text-xs text-zinc-300">
             Modelo configurado:{" "}
-            <code className="text-[#acc98f]">{gemini.model || "gemini-4-hydrogen"}</code>.
+            <code className="text-[#e86a33]">{gemini.model || "gemini-4-hydrogen"}</code>.
             {gemini.configured
               ? " Si la API falla en algún correo, Regex entra automáticamente."
               : " Mientras no configures GEMINI_API_KEY, el parser Regex procesa los correos sin errores."}
@@ -434,7 +434,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
             <code className="text-zinc-100">
               POST {webhook.endpoint || "/api/bills/ingest-email/"}
             </code>{" "}
-            con header <code className="text-[#acc98f]">X-API-Key</code>.
+            con header <code className="text-[#e86a33]">X-API-Key</code>.
           </p>
         </div>
       </div>
@@ -476,12 +476,12 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               </li>
               <li>
                 Ve a <strong>Contraseñas de aplicaciones</strong> (App Passwords) y
-                crea una llamada <code className="text-[#acc98f]">DepFlow</code>.
+                crea una llamada <code className="text-[#e86a33]">DepFlow</code>.
               </li>
               <li>
                 Copia la clave de 16 letras y pégala en{" "}
-                <code className="text-[#acc98f]">GMAIL_APP_PASSWORD</code> junto con
-                tu correo en <code className="text-[#acc98f]">GMAIL_IMAP_USER</code>.
+                <code className="text-[#e86a33]">GMAIL_APP_PASSWORD</code> junto con
+                tu correo en <code className="text-[#e86a33]">GMAIL_IMAP_USER</code>.
               </li>
               <li>
                 Reinicia el backend y pulsa <strong>Sincronizar Gmail ahora</strong>{" "}
@@ -512,9 +512,9 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               </li>
               <li>
                 Pega el JSON en una sola línea en{" "}
-                <code className="text-[#acc98f]">GOOGLE_SERVICE_ACCOUNT_JSON</code>{" "}
+                <code className="text-[#e86a33]">GOOGLE_SERVICE_ACCOUNT_JSON</code>{" "}
                 y el ID del calendario en{" "}
-                <code className="text-[#acc98f]">GOOGLE_CALENDAR_ID</code> (o{" "}
+                <code className="text-[#e86a33]">GOOGLE_CALENDAR_ID</code> (o{" "}
                 <code className="text-zinc-200">primary</code> si compartiste un calendario secundario).
               </li>
             </ol>
@@ -530,7 +530,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               {ENV_SNIPPET}
             </pre>
             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-zinc-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#acc98f]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#e86a33]" />
               El archivo .env está en .gitignore: tus claves nunca se suben a GitHub ni
               se exponen en el frontend.
             </p>
@@ -546,7 +546,7 @@ export default function IntegrationsView({ onNavigate, onRefreshAll }) {
               En tu proyecto de Railway puedes crear un servicio Cron apuntando al
               mismo repositorio con estas opciones:
             </p>
-            <pre className="mt-2.5 overflow-x-auto rounded-2xl border border-white/[0.07] bg-black/50 p-3.5 text-[11px] text-[#acc98f]">
+            <pre className="mt-2.5 overflow-x-auto rounded-2xl border border-white/[0.07] bg-black/50 p-3.5 text-[11px] text-[#e86a33]">
 {`Schedule: 0 */6 * * *
 Start Command: python manage.py sync_gmail_bills --days 14 --limit 50`}
             </pre>
@@ -573,7 +573,7 @@ function AccordionGuide({ id, openId, onToggle, title, children }) {
         <span>{title}</span>
         <ChevronDown
           className={`h-4 w-4 text-zinc-400 transition-transform ${
-            isOpen ? "rotate-180 text-[#acc98f]" : ""
+            isOpen ? "rotate-180 text-[#e86a33]" : ""
           }`}
         />
       </button>

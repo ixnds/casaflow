@@ -7,8 +7,8 @@ const ToastContext = createContext(null);
 const VARIANT_STYLES = {
   success: {
     icon: CheckCircle2,
-    accent: "text-[#acc98f]",
-    border: "border-[#acc98f]/25",
+    accent: "text-[#e86a33]",
+    border: "border-[#e86a33]/25",
   },
   warning: {
     icon: AlertTriangle,

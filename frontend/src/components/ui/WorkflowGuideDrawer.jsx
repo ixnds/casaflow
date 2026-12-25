@@ -81,11 +81,11 @@ export default function WorkflowGuideDrawer({ open, onClose, onNavigate }) {
                 onNavigate(step.tab);
                 onClose();
               }}
-              className="group flex w-full items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 text-left transition hover:border-[#acc98f]/40 hover:bg-white/[0.05]"
+              className="group flex w-full items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 text-left transition hover:border-[#e86a33]/40 hover:bg-white/[0.05]"
             >
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#acc98f]/12 text-[#acc98f]">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e86a33]/12 text-[#e86a33]">
                 <Icon className="h-5 w-5" />
-                <span className="absolute -left-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#acc98f] text-[10px] font-bold text-[#0a0a0a]">
+                <span className="absolute -left-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#e86a33] text-[10px] font-bold text-[#0f0d0b]">
                   {step.number}
                 </span>
               </div>
@@ -96,7 +96,7 @@ export default function WorkflowGuideDrawer({ open, onClose, onNavigate }) {
                 <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                   {step.desc}
                 </p>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#acc98f] transition group-hover:translate-x-0.5">
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#e86a33] transition group-hover:translate-x-0.5">
                   {step.cta}
                   <ArrowRight className="h-3 w-3" />
                 </span>
@@ -107,7 +107,7 @@ export default function WorkflowGuideDrawer({ open, onClose, onNavigate }) {
 
         <div className="mt-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 text-xs text-zinc-400">
           <div className="flex items-center gap-2 font-semibold text-zinc-200">
-            <Calendar className="h-4 w-4 text-[#acc98f]" />
+            <Calendar className="h-4 w-4 text-[#e86a33]" />
             Sobre fechas y meses
           </div>
           <p className="mt-1.5 leading-relaxed">
@@ -116,7 +116,7 @@ export default function WorkflowGuideDrawer({ open, onClose, onNavigate }) {
             actual. Puedes cambiar la fecha de vencimiento de cualquier gasto
             fijo o alerta con el ícono de calendario.
           </p>
-          <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-[#acc98f]">
+          <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-[#e86a33]">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Todos los cálculos usan aritmética Decimal exacta.
           </div>

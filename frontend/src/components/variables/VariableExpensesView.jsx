@@ -17,7 +17,7 @@ const EMPTY_CATEGORY = {
   name: "",
   tag: "essential",
   monthly_limit: "",
-  color: "#acc98f",
+  color: "#e86a33",
 };
 
 function todayIso(offsetDays = 0) {
@@ -85,7 +85,7 @@ export default function VariableExpensesView({
       name: cat.name,
       tag: cat.tag,
       monthly_limit: cat.monthly_limit,
-      color: cat.color || "#acc98f",
+      color: cat.color || "#e86a33",
     });
     setCatDrawerOpen(true);
   };
@@ -266,7 +266,7 @@ export default function VariableExpensesView({
                   key={cat.id}
                   layout
                   className={`glass-card-hover rounded-2xl p-4 ${
-                    isSelected ? "border-[#acc98f]/45 bg-white/[0.05]" : ""
+                    isSelected ? "border-[#e86a33]/45 bg-white/[0.05]" : ""
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -288,7 +288,7 @@ export default function VariableExpensesView({
                       <button
                         type="button"
                         onClick={() => openCreateExpense(cat.id)}
-                        className="rounded-lg bg-white/[0.05] p-1.5 text-[#acc98f] transition hover:bg-[#acc98f]/20"
+                        className="rounded-lg bg-white/[0.05] p-1.5 text-[#e86a33] transition hover:bg-[#e86a33]/20"
                         title="Agregar gasto rápido"
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -364,7 +364,7 @@ export default function VariableExpensesView({
             <button
               type="button"
               onClick={() => setFilterCategoryId("all")}
-              className="text-xs font-medium text-[#acc98f] hover:underline"
+              className="text-xs font-medium text-[#e86a33] hover:underline"
             >
               Ver todas las categorías
             </button>
@@ -549,14 +549,14 @@ export default function VariableExpensesView({
                   <button
                     type="button"
                     onClick={() => setExpForm({ ...expForm, date: todayIso(0) })}
-                    className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 hover:bg-[#acc98f]/20 hover:text-[#acc98f]"
+                    className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 hover:bg-[#e86a33]/20 hover:text-[#e86a33]"
                   >
                     Hoy
                   </button>
                   <button
                     type="button"
                     onClick={() => setExpForm({ ...expForm, date: todayIso(-1) })}
-                    className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 hover:bg-[#acc98f]/20 hover:text-[#acc98f]"
+                    className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 hover:bg-[#e86a33]/20 hover:text-[#e86a33]"
                   >
                     Ayer
                   </button>

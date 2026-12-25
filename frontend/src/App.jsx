@@ -203,9 +203,9 @@ function CasaFlowShell() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a]">
+      <div className="flex min-h-screen items-center justify-center bg-[#0f0d0b]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-[#acc98f]" />
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-[#e86a33]" />
           <span className="text-xs tracking-wider text-zinc-500">
             Cargando DepFlow...
           </span>
@@ -238,7 +238,7 @@ function CasaFlowShell() {
             onClick={() => setActiveTab(item.id)}
             className={`relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               isActive
-                ? "text-[#0a0a0a]"
+                ? "text-[#0f0d0b]"
                 : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
             }`}
           >
@@ -246,7 +246,7 @@ function CasaFlowShell() {
               <motion.div
                 layoutId="desktop-nav-pill"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                className="absolute inset-0 rounded-xl bg-[#acc98f]"
+                className="absolute inset-0 rounded-xl bg-[#e86a33]"
               />
             )}
             <span className="relative z-10 flex items-center gap-3">
@@ -257,7 +257,7 @@ function CasaFlowShell() {
               <span
                 className={`relative z-10 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                   isActive
-                    ? "bg-[#0a0a0a]/20 text-[#0a0a0a]"
+                    ? "bg-[#0f0d0b]/20 text-[#0f0d0b]"
                     : "bg-[#f59e0b]/20 text-[#f59e0b]"
                 }`}
               >
@@ -268,7 +268,7 @@ function CasaFlowShell() {
               !integrationsStatus?.gmail_imap?.configured && (
                 <span
                   className={`relative z-10 h-2 w-2 rounded-full ${
-                    isActive ? "bg-[#0a0a0a]/50" : "bg-[#f59e0b]"
+                    isActive ? "bg-[#0f0d0b]/50" : "bg-[#f59e0b]"
                   }`}
                   title="Pendiente de configurar"
                 />
@@ -280,7 +280,7 @@ function CasaFlowShell() {
   );
 
   return (
-    <div className="casaflow-ambient flex min-h-screen bg-[#0a0a0a] text-zinc-100">
+    <div className="casaflow-ambient flex min-h-screen bg-[#0f0d0b] text-zinc-100">
       {/* Desktop Sidebar Rail */}
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-white/[0.07] bg-[#0e0e0e]/80 p-5 backdrop-blur-xl md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto">
         <div>
@@ -299,9 +299,9 @@ function CasaFlowShell() {
           <button
             type="button"
             onClick={() => setGuideOpen(true)}
-            className="mt-5 flex w-full items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-xs font-medium text-zinc-300 transition hover:border-[#acc98f]/35 hover:text-[#acc98f]"
+            className="mt-5 flex w-full items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-xs font-medium text-zinc-300 transition hover:border-[#e86a33]/35 hover:text-[#e86a33]"
           >
-            <HelpCircle className="h-4 w-4 text-[#acc98f]" />
+            <HelpCircle className="h-4 w-4 text-[#e86a33]" />
             ¿Cómo funciona la app?
           </button>
         </div>
@@ -330,7 +330,7 @@ function CasaFlowShell() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#0a0a0a]/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#0f0d0b]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
               <div className="md:hidden">
@@ -352,7 +352,7 @@ function CasaFlowShell() {
                 <button
                   type="button"
                   onClick={() => setMonthKey(currentMonthKey)}
-                  className="hidden rounded-full border border-[#acc98f]/35 bg-[#acc98f]/12 px-2.5 py-1 text-[11px] font-semibold text-[#acc98f] transition hover:bg-[#acc98f]/20 sm:inline-flex"
+                  className="hidden rounded-full border border-[#e86a33]/35 bg-[#e86a33]/12 px-2.5 py-1 text-[11px] font-semibold text-[#e86a33] transition hover:bg-[#e86a33]/20 sm:inline-flex"
                   title="Volver al mes actual"
                 >
                   Hoy
@@ -383,7 +383,7 @@ function CasaFlowShell() {
               <button
                 type="button"
                 onClick={() => setGuideOpen(true)}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2 text-zinc-400 transition hover:bg-white/[0.08] hover:text-[#acc98f] md:hidden"
+                className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2 text-zinc-400 transition hover:bg-white/[0.08] hover:text-[#e86a33] md:hidden"
                 title="¿Cómo funciona?"
               >
                 <HelpCircle className="h-4 w-4" />
@@ -397,7 +397,7 @@ function CasaFlowShell() {
                 title="Actualizar datos"
               >
                 <RefreshCw
-                  className={`h-4 w-4 ${loadingData ? "animate-spin text-[#acc98f]" : ""}`}
+                  className={`h-4 w-4 ${loadingData ? "animate-spin text-[#e86a33]" : ""}`}
                 />
               </button>
 
@@ -407,7 +407,7 @@ function CasaFlowShell() {
                 onClick={() => setActiveTab("integrations")}
                 className={`rounded-xl border p-2 transition md:hidden ${
                   activeTab === "integrations"
-                    ? "border-[#acc98f]/40 bg-[#acc98f]/15 text-[#acc98f]"
+                    ? "border-[#e86a33]/40 bg-[#e86a33]/15 text-[#e86a33]"
                     : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
                 }`}
                 title="Conexiones Gmail y Calendar"
@@ -419,7 +419,7 @@ function CasaFlowShell() {
                 onClick={() => setActiveTab("rules")}
                 className={`hidden rounded-xl border p-2 transition sm:inline-flex md:hidden ${
                   activeTab === "rules"
-                    ? "border-[#acc98f]/40 bg-[#acc98f]/15 text-[#acc98f]"
+                    ? "border-[#e86a33]/40 bg-[#e86a33]/15 text-[#e86a33]"
                     : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
                 }`}
                 title="Reglas de correo"
@@ -527,13 +527,13 @@ function CasaFlowShell() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`relative flex flex-col items-center justify-center rounded-2xl py-2 transition ${
-                  isActive ? "text-[#acc98f]" : "text-zinc-500"
+                  isActive ? "text-[#e86a33]" : "text-zinc-500"
                 }`}
               >
                 <div className="relative">
                   <Icon className="h-5 w-5" />
                   {item.id === "alerts" && unreadCount > 0 && (
-                    <span className="absolute -right-1.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#f59e0b] px-1 text-[9px] font-bold text-[#0a0a0a] tabular-nums">
+                    <span className="absolute -right-1.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#f59e0b] px-1 text-[9px] font-bold text-[#0f0d0b] tabular-nums">
                       {unreadCount}
                     </span>
                   )}

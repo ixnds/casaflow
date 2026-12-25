@@ -44,7 +44,7 @@ export default function MonthlyHistoryChart({
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#acc98f]" />
+            <TrendingUp className="h-4 w-4 text-[#e86a33]" />
             <h2 className="text-base font-semibold tracking-tight text-zinc-50">
               Evolución Mensual ({months}M)
             </h2>
@@ -68,7 +68,7 @@ export default function MonthlyHistoryChart({
                 }}
                 className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                   active
-                    ? "bg-[#acc98f] text-[#0a0a0a]"
+                    ? "bg-[#e86a33] text-[#0f0d0b]"
                     : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
@@ -89,7 +89,7 @@ export default function MonthlyHistoryChart({
             <p className="mt-0.5 text-sm font-semibold text-zinc-100">
               {focused.label}
               {focused.is_current && (
-                <span className="ml-1.5 rounded bg-[#acc98f]/15 px-1.5 py-0.5 text-[9px] text-[#acc98f]">
+                <span className="ml-1.5 rounded bg-[#e86a33]/15 px-1.5 py-0.5 text-[9px] text-[#e86a33]">
                   Actual
                 </span>
               )}
@@ -117,7 +117,7 @@ export default function MonthlyHistoryChart({
             </p>
             <p
               className={`mt-0.5 text-sm font-semibold tabular-nums ${
-                focused.is_over_budget ? "text-[#ef4444]" : "text-[#acc98f]"
+                focused.is_over_budget ? "text-[#ef4444]" : "text-[#e86a33]"
               }`}
             >
               {formatMoney(focused.net_savings)}
@@ -186,14 +186,14 @@ export default function MonthlyHistoryChart({
                         delay: 0.04,
                       }}
                       className={`w-2 rounded-t-full sm:w-2.5 ${
-                        row.is_over_budget ? "bg-white/10" : "bg-[#acc98f]"
+                        row.is_over_budget ? "bg-white/10" : "bg-[#e86a33]"
                       }`}
                       title={`Ahorro: ${formatMoney(row.net_savings)}`}
                     />
                   </div>
                   <span
                     className={`truncate text-[10px] font-medium transition ${
-                      isSelected ? "text-[#acc98f]" : "text-zinc-500"
+                      isSelected ? "text-[#e86a33]" : "text-zinc-500"
                     }`}
                   >
                     {months === 12 ? row.label.slice(0, 3) : row.label}
@@ -213,7 +213,7 @@ export default function MonthlyHistoryChart({
             Gastos
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#acc98f]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#e86a33]" />
             Ahorro
           </span>
         </div>
@@ -223,7 +223,7 @@ export default function MonthlyHistoryChart({
             {formatMoney(averages.avg_outflows)}
           </strong>{" "}
           gastos ·{" "}
-          <strong className="text-[#acc98f]">
+          <strong className="text-[#e86a33]">
             {formatMoney(averages.avg_savings)}
           </strong>{" "}
           ahorro

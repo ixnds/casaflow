@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
     <linearGradient id="dfBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#171916"/>
-      <stop offset="100%" stop-color="#090a09"/>
+      <stop offset="0%" stop-color="#191512"/>
+      <stop offset="100%" stop-color="#0f0d0b"/>
     </linearGradient>
     <linearGradient id="dfFlow" x1="15%" y1="85%" x2="85%" y2="15%">
-      <stop offset="0%" stop-color="#7fa35f"/>
-      <stop offset="55%" stop-color="#acc98f"/>
-      <stop offset="100%" stop-color="#d7eac4"/>
+      <stop offset="0%" stop-color="#c94f21"/>
+      <stop offset="55%" stop-color="#e86a33"/>
+      <stop offset="100%" stop-color="#fcd6bc"/>
     </linearGradient>
     <linearGradient id="dfRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#acc98f" stop-opacity="0.95"/>
-      <stop offset="70%" stop-color="#acc98f" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#e86a33" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#e86a33" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
     </linearGradient>
   </defs>
@@ -41,7 +41,7 @@
   <!-- Subtle apartment floor window ticks inside left spine -->
   <rect x="182" y="198" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.88"/>
   <rect x="182" y="245" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.55"/>
-  <rect x="182" y="292" width="22" height="22" rx="5" fill="#acc98f"/>
+  <rect x="182" y="292" width="22" height="22" rx="5" fill="#e86a33"/>
 
   <!-- Ascending cash-flow ribbon carving through the apartment D -->
   <path
@@ -51,5 +51,5 @@
     stroke-linecap="round"
   />
   <!-- Terminal flow node dot -->
-  <circle cx="338" cy="204" r="13" fill="#d7eac4"/>
+  <circle cx="338" cy="204" r="13" fill="#fcd6bc"/>
 </svg>

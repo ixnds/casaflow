@@ -130,7 +130,7 @@ export default function IncomesView({ incomes = [], onRefresh }) {
           <div className="mt-1">
             <AnimatedCounter
               value={totalNet}
-              className="text-3xl font-bold tracking-tight text-[#acc98f]"
+              className="text-3xl font-bold tracking-tight text-[#e86a33]"
             />
           </div>
           <p className="mt-1 text-xs text-zinc-400">
@@ -174,7 +174,7 @@ export default function IncomesView({ incomes = [], onRefresh }) {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#acc98f]/12 text-[#acc98f]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e86a33]/12 text-[#e86a33]">
                     {item.income_type === "hourly" ? (
                       <Clock className="h-5 w-5" />
                     ) : (
@@ -213,7 +213,7 @@ export default function IncomesView({ incomes = [], onRefresh }) {
               <div className="mt-4 flex items-baseline justify-between border-t border-white/[0.06] pt-4">
                 <div>
                   <p className="text-[11px] text-zinc-500">Neto mensual</p>
-                  <p className="text-xl font-bold text-[#acc98f] tabular-nums">
+                  <p className="text-xl font-bold text-[#e86a33] tabular-nums">
                     {formatMoney(item.monthly_net_amount)}
                   </p>
                 </div>
@@ -286,7 +286,7 @@ export default function IncomesView({ incomes = [], onRefresh }) {
                   onClick={() => setForm({ ...form, income_type: opt.id })}
                   className={`rounded-xl border py-2.5 text-xs font-semibold transition ${
                     form.income_type === opt.id
-                      ? "border-[#acc98f]/60 bg-[#acc98f]/15 text-[#acc98f]"
+                      ? "border-[#e86a33]/60 bg-[#e86a33]/15 text-[#e86a33]"
                       : "border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
@@ -397,13 +397,13 @@ export default function IncomesView({ incomes = [], onRefresh }) {
               type="checkbox"
               checked={form.is_active}
               onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
-              className="h-4 w-4 rounded border-white/20 bg-white/5 accent-[#acc98f]"
+              className="h-4 w-4 rounded border-white/20 bg-white/5 accent-[#e86a33]"
             />
             Incluir en el cálculo del ingreso mensual activo
           </label>
 
           {/* Live preview box */}
-          <div className="rounded-2xl border border-[#acc98f]/20 bg-[#acc98f]/[0.06] p-4">
+          <div className="rounded-2xl border border-[#e86a33]/20 bg-[#e86a33]/[0.06] p-4">
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span>Bruto mensual estimado</span>
               <span className="tabular-nums text-zinc-200">
@@ -411,10 +411,10 @@ export default function IncomesView({ incomes = [], onRefresh }) {
               </span>
             </div>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-xs font-medium text-[#acc98f]">
+              <span className="text-xs font-medium text-[#e86a33]">
                 Neto mensual estimado
               </span>
-              <span className="text-lg font-bold text-[#acc98f] tabular-nums">
+              <span className="text-lg font-bold text-[#e86a33] tabular-nums">
                 {formatMoney(preview.net)}
               </span>
             </div>

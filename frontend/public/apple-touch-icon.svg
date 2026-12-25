@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
     <linearGradient id="dfFlowA" x1="15%" y1="85%" x2="85%" y2="15%">
-      <stop offset="0%" stop-color="#7fa35f"/>
-      <stop offset="100%" stop-color="#d7eac4"/>
+      <stop offset="0%" stop-color="#c94f21"/>
+      <stop offset="100%" stop-color="#fcd6bc"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="#090a09"/>
+  <rect width="512" height="512" fill="#0f0d0b"/>
   <circle cx="256" cy="256" r="184" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
-  <path d="M 256 72 A 184 184 0 1 1 102 356" stroke="#acc98f" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 256 72 A 184 184 0 1 1 102 356" stroke="#e86a33" stroke-width="16" stroke-linecap="round"/>
   <path
     d="M 164 156 H 254 C 324 156 368 198 368 256 C 368 314 324 356 254 356 H 164 C 155 356 148 349 148 340 V 172 C 148 163 155 156 164 156 Z"
     stroke="#f4f4f5"
@@ -16,12 +16,12 @@
   />
   <rect x="182" y="198" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.88"/>
   <rect x="182" y="245" width="22" height="22" rx="5" fill="#f4f4f5" fill-opacity="0.55"/>
-  <rect x="182" y="292" width="22" height="22" rx="5" fill="#acc98f"/>
+  <rect x="182" y="292" width="22" height="22" rx="5" fill="#e86a33"/>
   <path
     d="M 222 296 C 248 296 256 260 282 246 C 304 234 322 224 336 206"
     stroke="url(#dfFlowA)"
     stroke-width="22"
     stroke-linecap="round"
   />
-  <circle cx="338" cy="204" r="13" fill="#d7eac4"/>
+  <circle cx="338" cy="204" r="13" fill="#fcd6bc"/>
 </svg>

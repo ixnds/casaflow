@@ -67,7 +67,7 @@ export default function InteractiveRingChart({
 
   const centerColorClass = activeSegment
     ? activeSegment.key === "available"
-      ? "text-[#acc98f]"
+      ? "text-[#e86a33]"
       : activeSegment.color === "#ef4444"
         ? "text-[#ef4444]"
         : activeSegment.key === "variable"
@@ -75,7 +75,7 @@ export default function InteractiveRingChart({
           : "text-zinc-100"
     : isOverBudget
       ? "text-[#ef4444]"
-      : "text-[#acc98f]";
+      : "text-[#e86a33]";
 
   const handleToggle = (key) => {
     if (!onSelectSegment) return;
@@ -178,7 +178,7 @@ export default function InteractiveRingChart({
             <button
               type="button"
               onClick={() => onSelectSegment("all")}
-              className="text-xs font-medium text-[#acc98f] transition hover:underline"
+              className="text-xs font-medium text-[#e86a33] transition hover:underline"
             >
               Mostrar todo
             </button>

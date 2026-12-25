@@ -91,14 +91,14 @@ export const VARIABLE_TAG_LABELS = {
 export function getBudgetBarColor(status) {
   if (status === "exceeded") return "#ef4444";
   if (status === "warning") return "#f59e0b";
-  return "#acc98f";
+  return "#e86a33";
 }
 
 export function getUrgencyBadge(urgency, daysUntilDue) {
   if (urgency === "paid") {
     return {
       label: "Pagado",
-      className: "bg-[#acc98f]/15 text-[#acc98f] border-[#acc98f]/25",
+      className: "bg-[#e86a33]/15 text-[#e86a33] border-[#e86a33]/25",
     };
   }
   if (urgency === "overdue") {

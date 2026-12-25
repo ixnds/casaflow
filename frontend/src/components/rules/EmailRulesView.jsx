@@ -136,7 +136,7 @@ export default function EmailRulesView({ rules = [], bills = [], onRefresh }) {
               className="glass-card-hover flex items-start justify-between gap-3 rounded-2xl p-5"
             >
               <div className="min-w-0 flex-1">
-                <span className="inline-flex items-center rounded-full bg-[#acc98f]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#acc98f]">
+                <span className="inline-flex items-center rounded-full bg-[#e86a33]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#e86a33]">
                   {rule.fixed_bill_name}
                 </span>
                 <div className="mt-3 space-y-1 text-xs text-zinc-300">
@@ -202,7 +202,7 @@ export default function EmailRulesView({ rules = [], bills = [], onRefresh }) {
                       keyword: p.keyword,
                     }))
                   }
-                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-300 transition hover:border-[#acc98f]/40 hover:text-[#acc98f]"
+                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-300 transition hover:border-[#e86a33]/40 hover:text-[#e86a33]"
                 >
                   {p.label}
                 </button>

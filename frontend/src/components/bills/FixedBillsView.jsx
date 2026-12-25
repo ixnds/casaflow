@@ -232,7 +232,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
           </div>
           <div className="border-l border-white/[0.08] pl-6">
             <span className="text-xs text-zinc-400">Pagado</span>
-            <p className="mt-1 text-lg font-semibold text-[#acc98f] tabular-nums">
+            <p className="mt-1 text-lg font-semibold text-[#e86a33] tabular-nums">
               {formatMoney(stats.paid)}
             </p>
           </div>
@@ -250,7 +250,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
               onClick={() => setRoommateOpen(true)}
               className="btn-ghost shrink-0"
             >
-              <Users className="h-4 w-4 text-[#acc98f]" />
+              <Users className="h-4 w-4 text-[#e86a33]" />
               Dividir con Roommate
             </button>
           )}
@@ -316,7 +316,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
                     <button
                       type="button"
                       onClick={() => openQuickDate(bill)}
-                      className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-[#acc98f]/40 hover:text-[#acc98f]"
+                      className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition hover:border-[#e86a33]/40 hover:text-[#e86a33]"
                       title="Cambiar día de vencimiento"
                     >
                       <Calendar className="h-3 w-3" />
@@ -358,7 +358,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
                         type="button"
                         disabled={payingId === bill.id}
                         onClick={() => handleMarkPaid(bill.id)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#acc98f] px-3.5 py-2 text-xs font-semibold text-[#0a0a0a] transition hover:bg-[#bdd7a3] active:scale-95 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#e86a33] px-3.5 py-2 text-xs font-semibold text-[#0f0d0b] transition hover:bg-[#f28450] active:scale-95 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         {payingId === bill.id ? "Pagando..." : "Marcar pagado"}
@@ -488,7 +488,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
                     onClick={() => setForm({ ...form, my_share_percent: pct })}
                     className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold transition ${
                       toNumber(form.my_share_percent) === toNumber(pct)
-                        ? "bg-[#acc98f] text-[#0a0a0a]"
+                        ? "bg-[#e86a33] text-[#0f0d0b]"
                         : "bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]"
                     }`}
                   >
@@ -523,12 +523,12 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
           </div>
 
           {/* Live share preview */}
-          <div className="rounded-2xl border border-[#acc98f]/20 bg-[#acc98f]/[0.06] p-4">
+          <div className="rounded-2xl border border-[#e86a33]/20 bg-[#e86a33]/[0.06] p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-zinc-300">
                 Tu parte calculada ({toNumber(form.my_share_percent).toFixed(0)}%)
               </span>
-              <span className="text-lg font-bold text-[#acc98f] tabular-nums">
+              <span className="text-lg font-bold text-[#e86a33] tabular-nums">
                 {formatMoney(previewShare)}
               </span>
             </div>
@@ -571,7 +571,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
                   onClick={() => setQuickDueDay(String(day))}
                   className={`rounded-xl border py-2.5 text-xs font-semibold tabular-nums transition ${
                     Number(quickDueDay) === day
-                      ? "border-[#acc98f]/60 bg-[#acc98f]/15 text-[#acc98f]"
+                      ? "border-[#e86a33]/60 bg-[#e86a33]/15 text-[#e86a33]"
                       : "border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:bg-white/[0.07]"
                   }`}
                 >
@@ -634,9 +634,9 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
         subtitle="Resumen exacto de gastos compartidos listo para copiar y enviar por WhatsApp."
       >
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#acc98f]/25 bg-[#acc98f]/[0.07] p-4">
+          <div className="rounded-2xl border border-[#e86a33]/25 bg-[#e86a33]/[0.07] p-4">
             <p className="text-xs text-zinc-300">Total que te debe transferir</p>
-            <p className="mt-1 text-3xl font-bold text-[#acc98f] tabular-nums">
+            <p className="mt-1 text-3xl font-bold text-[#e86a33] tabular-nums">
               {formatMoney(roommateTotals.theirs)}
             </p>
             <p className="mt-1 text-[11px] text-zinc-400 tabular-nums">

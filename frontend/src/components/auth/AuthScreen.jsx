@@ -49,7 +49,7 @@ export default function AuthScreen() {
   };
 
   return (
-    <div className="casaflow-ambient relative flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] px-4 py-10">
+    <div className="casaflow-ambient relative flex min-h-screen flex-col items-center justify-center bg-[#0f0d0b] px-4 py-10">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ export default function AuthScreen() {
             <DepFlowLogo size={58} />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
-            Dep<span className="text-[#acc98f]">Flow</span>
+            Dep<span className="text-[#e86a33]">Flow</span>
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
             Inteligencia financiera minimalista para tu departamento.
@@ -87,14 +87,14 @@ export default function AuthScreen() {
                     setError("");
                   }}
                   className={`relative rounded-xl py-2 text-sm font-medium transition-colors ${
-                    active ? "text-[#0a0a0a]" : "text-zinc-400 hover:text-zinc-200"
+                    active ? "text-[#0f0d0b]" : "text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
                   {active && (
                     <motion.div
                       layoutId="auth-tab-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#acc98f]"
+                      className="absolute inset-0 rounded-xl bg-[#e86a33]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -218,7 +218,7 @@ export default function AuthScreen() {
           {/* Trust footer */}
           <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 text-[11px] text-zinc-500">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#acc98f]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#e86a33]" />
               Precisión Decimal exacta
             </span>
             <span className="inline-flex items-center gap-1.5">
