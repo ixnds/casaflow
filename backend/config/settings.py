@@ -103,7 +103,15 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # Database: SQLite locally, PostgreSQL via DATABASE_URL in production (Railway)
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+POSTGRES_DB_NAME = os.getenv("POSTGRES_DB_NAME", "").strip()
 if DATABASE_URL:
+    if POSTGRES_DB_NAME and DATABASE_URL.startswith(("postgres://", "postgresql://")):
+        from urllib.parse import urlsplit, urlunsplit
+
+        parts = urlsplit(DATABASE_URL)
+        DATABASE_URL = urlunsplit(
+            (parts.scheme, parts.netloc, f"/{POSTGRES_DB_NAME}", parts.query, parts.fragment)
+        )
     is_internal_pg = "railway.internal" in DATABASE_URL or "localhost" in DATABASE_URL
     DATABASES = {
         "default": dj_database_url.parse(

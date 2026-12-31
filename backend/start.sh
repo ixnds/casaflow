@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+echo "[DepFlow] Ensuring isolated database exists (if configured)..."
+python ensure_db.py
+
 echo "[DepFlow] Applying database migrations..."
 python manage.py migrate --noinput
 
