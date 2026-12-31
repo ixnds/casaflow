@@ -179,10 +179,14 @@ class FixedBill(TimeStampedModel):
 
     class Category(models.TextChoices):
         HOUSING = "housing", "Vivienda / Arriendo"
-        UTILITIES = "utilities", "Servicios Básicos"
-        INSURANCE = "insurance", "Seguros"
+        UTILITIES = "utilities", "Luz / Agua / Gas"
+        INSURANCE = "insurance", "Seguro Arrendatario / Hogar"
+        VEHICLE_INSURANCE = "vehicle_insurance", "Seguro de Vehículo"
+        VEHICLE_PAYMENT = "vehicle_payment", "Auto / Cuota / Gasolina"
+        PARKING = "parking", "Estacionamiento / Parking"
         INTERNET = "internet", "Internet Hogar"
         PHONE = "phone", "Plan Celular"
+        GYM = "gym", "Gimnasio / Salud"
         SUBSCRIPTION = "subscription", "Suscripciones"
         OTHER = "other", "Otros"
 

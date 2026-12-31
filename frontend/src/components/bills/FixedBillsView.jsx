@@ -35,6 +35,19 @@ const EMPTY_FORM = {
   is_active: true,
 };
 
+const BILL_PRESETS = [
+  { label: "Arriendo (RentCafe)", name: "Arriendo", provider: "RentCafe", category: "housing", total_bill_amount: "1310.50", due_day: "1", my_share_percent: "100.00" },
+  { label: "Luz y Agua (EPCOR)", name: "Luz y Agua", provider: "EPCOR", category: "utilities", total_bill_amount: "358.03", due_day: "24", my_share_percent: "100.00" },
+  { label: "Internet (TELUS)", name: "Internet Hogar", provider: "TELUS", category: "internet", total_bill_amount: "184.28", due_day: "13", my_share_percent: "100.00" },
+  { label: "Seguro Depa (Apollo)", name: "Seguro Arrendatario", provider: "Apollo", category: "insurance", total_bill_amount: "31.38", due_day: "27", my_share_percent: "100.00" },
+  { label: "Seguro de Vehículo", name: "Seguro de Vehículo", provider: "", category: "vehicle_insurance", total_bill_amount: "", due_day: "15", my_share_percent: "100.00" },
+  { label: "Plan Celular", name: "Plan Celular", provider: "", category: "phone", total_bill_amount: "", due_day: "15", my_share_percent: "100.00" },
+  { label: "Estacionamiento", name: "Estacionamiento", provider: "", category: "parking", total_bill_amount: "", due_day: "1", my_share_percent: "100.00" },
+  { label: "Auto / Gasolina", name: "Auto / Gasolina", provider: "", category: "vehicle_payment", total_bill_amount: "", due_day: "15", my_share_percent: "100.00" },
+  { label: "Gimnasio / Salud", name: "Gimnasio", provider: "", category: "gym", total_bill_amount: "", due_day: "1", my_share_percent: "100.00" },
+  { label: "Suscripciones", name: "Suscripciones", provider: "", category: "subscription", total_bill_amount: "", due_day: "1", my_share_percent: "100.00" },
+];
+
 export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }) {
   const { pushToast } = useToast();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -107,9 +120,21 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
     return (toNumber(form.total_bill_amount) * toNumber(form.my_share_percent)) / 100;
   }, [form.total_bill_amount, form.my_share_percent]);
 
-  const openCreate = () => {
+  const openCreate = (preset = null) => {
     setEditing(null);
-    setForm(EMPTY_FORM);
+    if (preset) {
+      setForm({
+        ...EMPTY_FORM,
+        name: preset.name,
+        provider: preset.provider,
+        category: preset.category,
+        total_bill_amount: preset.total_bill_amount,
+        due_day: preset.due_day,
+        my_share_percent: preset.my_share_percent,
+      });
+    } else {
+      setForm(EMPTY_FORM);
+    }
     setDrawerOpen(true);
   };
 
@@ -254,7 +279,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
               Dividir con Roommate
             </button>
           )}
-          <button type="button" onClick={openCreate} className="btn-primary shrink-0">
+          <button type="button" onClick={() => openCreate()} className="btn-primary shrink-0">
             <Plus className="h-4 w-4" />
             Nuevo gasto fijo
           </button>
@@ -272,7 +297,7 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
             Arriendo, luz (EPCOR), internet (Telus), seguro (Apollo) o celular.
             Configura 50% si compartes el departamento.
           </p>
-          <button type="button" onClick={openCreate} className="btn-primary mt-5">
+          <button type="button" onClick={() => openCreate()} className="btn-primary mt-5">
             <Plus className="h-4 w-4" />
             Agregar gasto fijo
           </button>
@@ -406,6 +431,34 @@ export default function FixedBillsView({ bills = [], onRefresh, onMarkBillPaid }
         subtitle="Divide automáticamente los gastos compartidos con precisión Decimal."
       >
         <form onSubmit={handleSave} className="space-y-4">
+          {!editing && (
+            <div>
+              <label className="label-fintech">Plantillas rápidas (1 clic)</label>
+              <div className="flex flex-wrap gap-1.5">
+                {BILL_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        name: preset.name,
+                        provider: preset.provider,
+                        category: preset.category,
+                        total_bill_amount: preset.total_bill_amount,
+                        due_day: preset.due_day,
+                        my_share_percent: preset.my_share_percent,
+                      }))
+                    }
+                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-[#e86a33]/50 hover:bg-[#e86a33]/10 hover:text-[#e86a33]"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div>
             <label className="label-fintech">Nombre del gasto</label>
             <input

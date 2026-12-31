@@ -6,10 +6,10 @@ import { api } from "../../lib/api";
 import { useToast } from "../../context/ToastContext";
 
 const PRESETS = [
-  { label: "EPCOR (Luz/Agua)", sender: "epcor.com", keyword: "epcor" },
-  { label: "Telus (Internet/Cel)", sender: "telus.com", keyword: "telus" },
-  { label: "Apollo (Seguro)", sender: "apollocover.com", keyword: "apollo" },
-  { label: "RentCafe (Arriendo)", sender: "rentcafe.com", keyword: "rentcafe" },
+  { label: "EPCOR (Luz/Agua)", sender: "no-reply@epcor.com", keyword: "ebill" },
+  { label: "TELUS (e.Bill exacto)", sender: "telusbilling@info.telus.com", keyword: "e.Bill" },
+  { label: "Apollo (Seguro Depa)", sender: "apollocover.com", keyword: "apollo" },
+  { label: "RentCafe (Arriendo)", sender: "rentcafe.com", keyword: "payment" },
 ];
 
 export default function EmailRulesView({ rules = [], bills = [], onRefresh }) {
